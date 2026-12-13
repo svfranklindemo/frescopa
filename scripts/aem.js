@@ -657,6 +657,8 @@ function decorateSections(main) {
       applySectionTextColor(section, meta['sec-color'] ?? meta['section-text-color']);
       applySectionCustomClass(section, meta['sec-custom-styles'] ?? meta['custom-class']);
       applySectionTextAlignment(section, meta['sec-alignment'] ?? meta['text-alignment']);
+    } else {
+      applySectionCustomClass(section, section.dataset.secCustomStyles);
     }
     applySectionItemWidths(section);
   });
