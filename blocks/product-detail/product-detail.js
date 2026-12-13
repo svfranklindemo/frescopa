@@ -487,12 +487,18 @@ export default async function decorate(block) {
   block.appendChild(loader);
 
   // Fetch product and (optionally) recommendations source data in parallel
-  const [product, allProducts] = await Promise.all([
+  const [detailProduct, allProducts] = await Promise.all([
     fetchProductDetail(folderHref, sku, isAuthor),
     eventConfig.showYouMayAlsoLikeSection
       ? fetchAllProducts(folderHref, isAuthor)
       : Promise.resolve([]),
   ]);
+
+  // The SKU detail query returns no match for SKUs containing "$", so fall back to the folder list.
+  const product = detailProduct
+    || (allProducts.length ? allProducts : await fetchAllProducts(folderHref, isAuthor))
+      .find((item) => item?.sku === sku)
+    || null;
 
   block.textContent = "";
 
