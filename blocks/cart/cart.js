@@ -48,7 +48,7 @@ function setCartItemQuantity(cart, productId, quantity) {
 }
 
 const AUTHOR_PRODUCTS_ENDPOINT = "/graphql/execute.json/dsn-eds-configuration/productsListByPath;";
-const PUBLISH_GRAPHQL_PROXY_ENDPOINT = "https://275323-918sangriatortoise.adobeioruntime.net/api/v1/web/dx-excshell-1/fetch-product-information";
+const PUBLISH_GRAPHQL_PROXY_ENDPOINT = "https://275323-edssitestatus-stage.adobeioruntime.net/api/v1/web/adobe-io-eds/fetch-product-information";
 const PUBLISH_PRODUCTS_ENDPOINT_KEY = "productsListByPath";
 let cartAuthorBasePromise;
 let cartPublishEnvironmentPromise;
